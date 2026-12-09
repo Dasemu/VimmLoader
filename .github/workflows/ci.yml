@@ -1,13 +1,11 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [development, main]
   push:
-    branches: [development, main]
+  pull_request:
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +17,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # No linter or test suite exists in this repo yet; this is the only
-      # automated check currently available (catches syntax errors).
+      # No linter or test suite exists in this repo yet; this syntax check is the
+      # only automated check currently available.
       - name: Syntax check
         run: python -m py_compile run.py generator.py
